@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hi Sayang ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #000, #1a001a, #2a0033);
+  font-family: "Segoe UI", sans-serif;
+  color: white;
+  overflow-x: hidden;
+}
+
+.container {
+  text-align: center;
+  padding: 30px 18px 80px;
+}
+
+/* TOMBOL */
+.btn {
+  margin-top: 40vh;
+  padding: 16px 36px;
+  font-size: 18px;
+  border-radius: 40px;
+  border: none;
+  background: linear-gradient(135deg, #ff4d6d, #c77dff);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(255,77,109,.8);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 14px rgba(255,77,109,.4); }
+  50% { box-shadow: 0 0 36px rgba(199,125,255,1); }
+  100% { box-shadow: 0 0 14px rgba(255,77,109,.4); }
+}
+
+/* KONTEN */
+.content {
+  display: none;
+  animation: fadeIn 1.3s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* FOTO UTAMA */
+.hero img {
+  width: 240px;
+  border-radius: 26px;
+  box-shadow: 0 0 40px rgba(255,255,255,.25);
+  margin-top: 20px;
+}
+
+/* TEKS */
+.text {
+  margin-top: 26px;
+  font-size: 20px;
+  line-height: 1.65;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, #ffb3c6, #cdb4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sign {
+  margin-top: 18px;
+  font-size: 18px;
+  opacity: .85;
+}
+
+/* GALERI */
+.gallery {
+  margin-top: 50px;
+}
+
+.gallery h3 {
+  margin-bottom: 20px;
+  font-weight: normal;
+  color: #ffb3c6;
+  font-size: 20px;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.photos img {
+  width: 100%;
+  border-radius: 18px;
+  box-shadow: 0 0 22px rgba(255,255,255,.25);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.photos img:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 30px rgba(199,125,255,.8);
+}
+
+/* ANIMASI BUNGA */
+.flower {
+  position: fixed;
+  top: -10px;
+  font-size: 18px;
+  animation: fall linear infinite;
+  opacity: .85;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIK -->
+<audio id="bgm" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+  <button class="btn" id="btn" onclick="showLove()">💕 Klik aku 💕</button>
+
+  <div class="content" id="content">
+
+    <!-- FOTO HOME -->
+    <div class="hero">
+      <img src="foto-home.jpg" alt="Melin">
+    </div>
+
+    <!-- TEKS -->
+    <div class="text">
+      <div class="title">Hi Maniss ❤️</div>
+
+      Saya cuma mau bilang semoga hadiah kecil ini bisa bikin kau happy, <br>
+      Saya benar-benar <b>bangga</b> punya kau sebagai ceweku.<br><br>
+
+      Terima kasih sudah bertahan,<br>
+      bahkan di hari-hari yang capek.<br><br>
+
+      Saya <b>sayang</b> kau,<br>
+      Saya <b>cinta</b> kau,<br>
+      dan saya usahakan untuk selalu ada buat kau sayang🤍<br>
+      untuk sementara saya buatkan yang simpel begini saja dulu yaa<br>
+
+      <div class="sign">– Pangeran</div>
+    </div>
+
+    <!-- GALERI -->
+    <div class="gallery">
+      <h3>✨ sedikit kenangan kecil ✨</h3>
+      <div class="photos">
+        <img src="foto-1.jpg">
+        <img src="foto-2.jpg">
+        <img src="foto-3.jpg">
+        <img src="foto-4.jpg">
+        <img src="foto-5.jpg">
+        <img src="foto-6.jpg">
+        <img src="foto-7.jpg">
+        <img src="foto-8.jpg">
+        <img src="foto-9.jpg">
+        <img src="foto-10.jpg">
+        <img src="foto-11.jpg">
+        <img src="foto-12.jpg">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function showLove() {
+  document.getElementById('btn').style.display = 'none';
+  document.getElementById('content').style.display = 'block';
+
+  // musik
+  const music = document.getElementById('bgm');
+  music.volume = 0.6;
+  music.play();
+
+  // bunga
+  for (let i = 0; i < 36; i++) {
+    let flower = document.createElement('div');
+    flower.className = 'flower';
+    flower.innerHTML = '🌸';
+    flower.style.left = Math.random() * 100 + 'vw';
+    flower.style.animationDuration = (4 + Math.random() * 5) + 's';
+    document.body.appendChild(flower);
+  }
+}
+</script>
+
+</body>
+</html>
